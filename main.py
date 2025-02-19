@@ -1,5 +1,6 @@
 from scraper import fetch_website_content
 from model_interface import query_model
+from utils import truncate_text, is_error_message
 
 
 def main():
@@ -9,7 +10,7 @@ def main():
     print("\n⏳ Scraping website...")
     site_text = fetch_website_content(url)
 
-    if not site_text or site_text.startswith("Error"):
+    if is_error_message(site_text):
         print(site_text)
         return
 
@@ -24,7 +25,7 @@ def main():
 
         prompt = (
             "Using the information below, answer the user's question briefly in 1-2 lines.\n\n"
-            f"Website Content:\n{site_text[:1500]}\n\n"
+            f"Website Content:\n{truncate_text(site_text, 1500)}\n\n"
             f"User Question: {user_input}\n"
             "Answer:"
         )
