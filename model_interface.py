@@ -1,7 +1,6 @@
 import os
 import requests
 
-
 HF_API_URL = "https://api-inference.huggingface.co/models/HuggingFaceH4/zephyr-7b-beta"
 HF_API_KEY = os.getenv("HF_API_KEY")
 
@@ -31,11 +30,11 @@ def query_model(prompt: str) -> str:
         response.raise_for_status()
         data = response.json()
 
-        # HF text generation APIs typically return a list with 'generated_text'
-        if isinstance(data, list) and data and "generated_text" in data[0]:
-            return data[0]["generated_text"]
+        # Hugging Face text-generation usually returns a list with 'generated_text'
+        if isinstance(data, list) and data and isinstance(data[0], dict):
+            if "generated_text" in data[0]:
+                return data[0]["generated_text"]
 
-        # Fallback: try to stringify
         return str(data)
 
     except requests.exceptions.RequestException as e:
